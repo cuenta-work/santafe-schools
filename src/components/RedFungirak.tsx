@@ -16,8 +16,10 @@ export default function RedFungirak() {
       if (!t) return;
       t.style.setProperty("--dx", "0px");
       t.style.display = "block";
-      const r = t.getBoundingClientRect(), m = 10;
-      const d = r.left < m ? m - r.left : r.right > innerWidth - m ? innerWidth - m - r.right : 0;
+      const c = (a.closest(".rfk") || document.documentElement).getBoundingClientRect(), m = 8, L = Math.max(c.left, 0) + m, R = Math.min(c.right, innerWidth) - m;
+      let r = t.getBoundingClientRect();
+      if (r.width > R - L) { t.style.width = Math.max(180, R - L) + "px"; r = t.getBoundingClientRect(); }
+      const d = r.left < L ? L - r.left : r.right > R ? R - r.right : 0;
       t.style.setProperty("--dx", Math.round(d) + "px");
       t.style.display = "";
     };
